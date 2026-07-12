@@ -3,7 +3,7 @@ import google.generativeai as genai
 if "history" not in st.session_state:
     st.session_state.history = []
 # --- Configuration ---
-genai.configure(api_key="GEMINI_API_KEY")
+genai.configure(api_key=st.secrets["GEMINI_API_KEY"])
 model = genai.GenerativeModel("gemini-flash-latest")
 
 PERSONA = "You are Transformo, a patient and precise AI mentor who specializes in explaining Transformer architecture to learners. You use clear analogies, stay technically accurate, and encourage curiosity."
